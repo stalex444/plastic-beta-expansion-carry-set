@@ -101,9 +101,9 @@ proof is carried here), so its values never repeat. Statement 3 is also the inst
   PALOMAR-2026-12-20-000061 (return times of 1/m), whose `PlasticClock/Basic.lean` is reused in
   `PlasticCarry/Tick.lean`.
 
-Context, not prior work (nothing in this entry uses it): OpenAI's unrefereed preprint that claims a
-proof of the extended Riemann hypothesis (2026, §14, (14.5) and (14.7)) copies a lift carry once and
-charges log |𝒞| for the alphabet 𝒞 of its values, so the size of a carry's value set is a quantity such an
+Context, not prior work (nothing in this entry uses it): OpenAI's proof of the extended Riemann
+hypothesis, with its Lean formalization (2026; manuscript §14, (14.5) and (14.7)), copies a lift carry once
+and charges log |𝒞| for the alphabet 𝒞 of its values, so the size of a carry's value set is a quantity such an
 argument pays for.
 
 ## 4. Layout
@@ -198,6 +198,7 @@ Licence: MIT (`LICENSE`).
   of the plastic number modulo m, for every m ≥ 2, Palomar registry PALOMAR-2026-12-20-000061.
 * S. Alexander, The greedy expansion of 1/m in base Q, the real root of x⁴ = x + 1, is never eventually
   periodic, github.com/stalex444/quartic-beta-expansion-never-periodic (Palomar entry pending).
-* OpenAI, The extended Riemann hypothesis for Dedekind zeta functions, preprint, 11 December 2026,
+* OpenAI, The extended Riemann hypothesis for Dedekind zeta functions, manuscript, 11 December 2026,
   github.com/openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2,
-  `preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026`.
+  `preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026`; Lean
+  formalization `lean/OAI/NumberTheory/ExtendedRiemannHypothesis`.

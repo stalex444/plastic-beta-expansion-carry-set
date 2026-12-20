@@ -259,12 +259,14 @@ sources:
     location: "Section 14, (14.5) and (14.7)"
     relationship: "background"
     note: >-
-      Unrefereed preprint (11 December 2026) that claims a proof of the
-      extended Riemann hypothesis. Context only, not prior work: in its Section 14
+      OpenAI's proof of the extended Riemann hypothesis (manuscript, 11
+      December 2026), with its Lean formalization in the same repository
+      (lean/OAI/NumberTheory/ExtendedRiemannHypothesis). Context only, not
+      prior work: in its Section 14
       a lift carry is copied once and charged n log |C| for the alphabet C of
       its values, so the size of a carry's value set is a quantity such an
-      argument pays for. Nothing in the entry's proofs uses the preprint, and
-      the preprint does not concern beta-expansions.
+      argument pays for. Nothing in the entry's proofs uses it, and
+      the proof does not concern beta-expansions.
 
 status:
   scope: >-
