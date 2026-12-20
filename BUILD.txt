@@ -1,0 +1,106 @@
+BUILD RECORD — plastic-beta-expansion-carry-set
+
+Toolchain: leanprover/lean4:v4.35.0-rc2; Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 (lake-manifest.json).
+Machine: macOS, Apple silicon. Build date: 2026-12-20 (UTC).
+
+lake build (targets PlasticCarry, Challenge, Solution), last lines:
+  warning: Challenge.lean:75:8: declaration uses `sorry`
+  warning: Challenge.lean:83:8: declaration uses `sorry`
+  warning: Challenge.lean:88:8: declaration uses `sorry`
+  warning: Challenge.lean:92:8: declaration uses `sorry`
+  warning: Challenge.lean:97:8: declaration uses `sorry`
+  Build completed successfully (8947 jobs).
+  The warnings are the five sorry placeholders of Challenge.lean.
+
+Independent re-elaboration of the proof modules (lake env lean, wall time):
+  PlasticCarry/Check.lean exit=0 16 s, 0 error lines
+  PlasticCarry/Main.lean exit=0 4 s, 0 error lines
+  PlasticCarry/Converse.lean exit=0 5 s, 0 error lines
+  PlasticCarry/QuarticCarry.lean exit=0 3 s, 0 error lines
+  PlasticCarry/Controls.lean exit=0 3 s, 0 error lines
+  PlasticCarry/ConverseControl.lean exit=0 3 s, 0 error lines
+  PlasticCarry/Check.lean holds the automaton and witness certificates checked by decide +kernel.
+
+Axioms (lake env lean Axioms.lean):
+  'PlasticCarry.pisot_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.plastic_carry_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.quartic_carry_set_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.exists_plastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.exists_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.auto_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.wit_ok' depends on axioms: [propext]
+  'PlasticCarry.carrySet_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.carrySet_two_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.one_lt_of_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.exists_neg_quartic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.Converse.pisot_converse_hyps_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.Converse.pisot_converse_needs_hne' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PlasticCarry.Converse.quartic_carry_set_infinite_of_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Comparator, run locally and not the registry's run (lake comparator --inadvisably-no-sandbox,
+the five names of comparator.json, permitted axioms propext, Quot.sound, Classical.choice):
+  WARNING: Sandbox disabled, this run is not trustworthy.
+  Running Lean default kernel on solution
+  Lean default kernel accepts the solution
+  Your solution is okay!
+  real 74.31
+  comparator exit=0
+
+Data regeneration (python3 -I scripts/gen_data.py scripts/witnesses43.txt <dir>): output identical to scripts/out/:
+  states 1110 live 830 dead 280 max depth 6 live values 43 all values 50
+  Ln 1324717957244746025960908854478
+  max witness coord 155721284
+  all checks pass
+
+Independent check outside Lean (python3 -I sanity/automaton.py; mpmath, 60 digits), first lines:
+  reachable states 1110 ; with an infinite continuation 830 ; live and reachable 830 ; distinct carries 43
+  least carry -0.894558248243 ; greatest carry 1.89455824824
+  plasticCarryTriples has 43 triples; equal to the automaton's set: True ; listed in increasing order of value: True
+  every carry is 0, +-rho^m or +-(rho^m + rho^n) with -13 <= m, n <= 2: True
+
+Independent check outside Lean (python3 -I sanity/quartic_half.py 400; exact rational coordinates):
+  Q = 1.22074408460576 ; |sigma| = 1.06333693882
+  K = 400 ; distinct carries 2 T^k(1/2), 0 <= k <= K: 401
+  first repeated orbit point: None
+  max |sigma-image of T^k(1/2)|, k <= K: 1.408568868e+10
+  closest approach of Q T^k(1/2) to an integer (floor margin): 0.00564593
+
+Not run locally: the registry's own Comparator run in its sandbox, its replay and its rendering step
+(the preflight workflow runs them on a pushed commit).
+
+FILES (sha256):
+  cb55115e469b06c16556bedc4559eb66aa8e110d697050f7fc6e7a4a8e7e51c9  .github/workflows/palomar-preflight.yml
+  4997c73c0ea2277b8da2dcbd97c333b44a57fa4d28b5a84f81b2964f7167c0e7  .gitignore
+  4501183063146ad6cb7ddbdc2de4b5524cef9bd0c03fc763cf6681060d7f7154  Axioms.lean
+  36e66d4bbe3de1750aee8990780a492fc1ad4ced4db94f41f9bbd20ab81c4348  Challenge.lean
+  d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb  LICENSE
+  ac7f56bd06fb03186badd0ea81fb947b988f11118ced1895c8631743af12a34e  PlasticCarry/Check.lean
+  5341f6c9335b8a0adad26601428088ff9fdc166a42ae9951267205a044c6dc2b  PlasticCarry/Controls.lean
+  fb0780bbae65e253039942511a0cc66ba6aa7bbcebbd9b7da0328eb8d723f4a0  PlasticCarry/Converse.lean
+  b3b4b76bf7984c1d176496aba9595d66ce786f68dddb1b3dcf4f3ea454134183  PlasticCarry/ConverseControl.lean
+  c490be59dd943fc924a29093f57533769dbfad2d3fddd97c92ecb246454f16be  PlasticCarry/ConverseQuartic.lean
+  f5e6cef38cab9aaa3fc7a51db8233a42f038841963acdeeea71f7732e9bfce53  PlasticCarry/Data.lean
+  87e6499d7961b8df1e49414bba8d9608b41fe3bedbba03c17a12c3b5b681ab91  PlasticCarry/Defs.lean
+  dc9372e9e95454aadbd8e0395cfcfa4e2c22e1ce12e1e1deaf36e8157c9e4cde  PlasticCarry/Main.lean
+  a001893ba32e05a610b95a6fd9702903e3335293c32c34b7a39bc83cfa04250f  PlasticCarry/Quartic/Basic.lean
+  438b300d22a7de55ecc1e80fba7f62b7bc454350ca46cb871fdc3966d48d330a  PlasticCarry/Quartic/Checker.lean
+  98254ce297eff57da63ebfe42385f10ab9cb3322c7ccc0e3ac69301738c3e8cd  PlasticCarry/QuarticCarry.lean
+  ba4abf65b5ee4d1b4d6fd4731b08b4b1ce7887c1dbf7f3850bac3a0685e20112  PlasticCarry/Tick.lean
+  e8c9ef940d5f12f652b816567e9fc4a1d6a378a9cf8432ae58211481e2ebbb98  README.md
+  cadaa3621b3f461a9288d28b04e56fa727cc3d7b25cd622cfb41f870154ffd93  Solution.lean
+  cdfd5896e9edc34d5f868301731d86be839b014046f96b2aafefd194e5e9ef27  comparator.json
+  e9f47ba8fb4a7f933c00bb09346ccb2a01d59bdd4f0c1cc730d191e5a9557b75  formalization.yaml
+  8ca4700499c9394f0f41ab6003d77df16c7ac5c7666e514595c767baf93984df  lake-manifest.json
+  c3a1e6f2448b031250a15ae7565280d1b972ebbd4cf7abd5bbd709ee3af6c672  lakefile.toml
+  8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain
+  3943adb4a80b20589be88b59d98c1b6712a2e45560886935e8771df220b556fe  sanity/automaton.py
+  21d0df7dbbcc3dd047c8bffc49b7e8c0840c476018837e9f87cd3d8d78043452  sanity/automaton_output.txt
+  7bb4e5ba46c23f2f7766a99a21e39ef93563396e51510428f505a34e2f9fc34b  sanity/quartic_half.py
+  a17a11fdf6342f0c4f2db8c773162251fa6c9abf4cc28be6f53d19f705f8d172  sanity/quartic_half_output.txt
+  950d9debd6bc62148ddfec3ab4da2130909d77911b76e9bc32c003bf86641104  scripts/check_defs.sh
+  315a945d86c52fa5a2ef3c23da9f5216a6d78cf6363a9249400555b4b8119e74  scripts/gen_data.py
+  75732d1dcc6cfac68342668988285e8fefc372c0ec340af39d553678bb4b6793  scripts/out/data.lean.txt
+  1e7f6810b39790659610704236cc24838e3d77314321bb4d0f2f2c239fea23c1  scripts/out/defs_block.lean.txt
+  61203904b5a271d21a1545c7ff9193fd21c83704985cff32fe284fb35d885949  scripts/out/gen_data_output.txt
+  750783954a51405b4b8ce5234e576fb73e996779343a31a324b615b0a2b1aed3  scripts/out/triples43.lean.txt
+  0255d6fa28a492efa5a3b71e8a8b1fc283be6c63d9d13cf3f7dc8275dc649675  scripts/witnesses43.txt

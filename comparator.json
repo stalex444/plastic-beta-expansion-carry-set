@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlasticCarry.pisot_converse",
+    "PlasticCarry.plastic_carry_set",
+    "PlasticCarry.quartic_carry_set_infinite",
+    "PlasticCarry.exists_plastic",
+    "PlasticCarry.exists_quartic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

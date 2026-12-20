@@ -1,0 +1,5 @@
+Q = 1.22074408460576 ; |sigma| = 1.06333693882
+K = 400 ; distinct carries 2 T^k(1/2), 0 <= k <= K: 401
+first repeated orbit point: None
+max |sigma-image of T^k(1/2)|, k <= K: 1.408568868e+10
+closest approach of Q T^k(1/2) to an integer (floor margin): 0.00564593

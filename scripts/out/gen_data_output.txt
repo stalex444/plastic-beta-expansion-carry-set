@@ -1,0 +1,4 @@
+states 1110 live 830 dead 280 max depth 6 live values 43 all values 50
+Ln 1324717957244746025960908854478
+max witness coord 155721284
+all checks pass
