@@ -22,11 +22,16 @@ In Lean, T is `fun z => Int.fract (β * z)`, `carry β K x y` is D_K(x, y), and 
 of all carries. `Challenge.lean` carries these definitions and imports Mathlib only.
 
 1. `pisot_converse`: if β > 1 is real and some complex root σ ≠ β of the minimal polynomial of β over ℚ
-   has |σ| > 1, the carry set of β is infinite. There is no integrality, unit or degree hypothesis.
+   has |σ| > 1, the carry set of β is infinite. There is no integrality, unit or degree hypothesis; the
+   hypothesis forces β to be algebraic (for a transcendental β Mathlib's minimal polynomial is 0, which has
+   no roots). The statement writes the carry set out with `Set.Ico`; it is proved equal to `carrySet β`
+   (the `hset` step of `PlasticCarry.Converse.pisot_converse`). It is a converse to Frougny's finiteness
+   for bases with a conjugate outside the unit circle; it does not cover conjugates on the circle, or
+   non-integral β whose other conjugates all lie inside it.
 2. `plastic_carry_set`: for ρ³ = ρ + 1, the carry set is the set of the values a + bρ + cρ² of the 43
    integer triples listed in `plasticCarryTriples`, and it has exactly 43 elements.
 3. `quartic_carry_set_infinite`: for Q, the real root > 1 of x⁴ = x + 1 (its complex conjugates have
-   modulus about 1.0633), the carry set is infinite.
+   modulus about 1.0633), the carry set is infinite. It is also the instance β = Q of statement 1 (proved, not compared).
 4. `exists_plastic`, 5. `exists_quartic`: non-vacuity, ρ and Q exist.
 
 The 43 carries lie between −0.8946 and 1.8946. Each is 0, ±ρ^m or ±(ρ^m + ρ^n) with −13 ≤ m, n ≤ 2
@@ -39,13 +44,14 @@ addition in such representations.
 
 ## 2. The proofs
 
-**Carries are integers of the field.** With e_K the digit of x plus the digit of y minus the digit of
-x ⊕ y, D_0 = ⌊x + y⌋ and D_{K+1} = βD_K − e_K. So every carry is an integer polynomial in β, for any
-real x, y.
+**Carries lie in ℤ[β].** With e_K the digit of x plus the digit of y minus the digit of x ⊕ y,
+D_0 = ⌊x + y⌋ and D_{K+1} = βD_K − e_K. So every carry is an integer polynomial in β, for any real x, y.
 
 **Statement 2 (ρ).** In base ρ a digit 1 is followed by at least four digits 0 (the expansion of 1 is
 10001). A state records, for each of x, y and x ⊕ y, the ticks since its last digit 1 (capped at 4), and
-the carry as an integer triple; carries lie in (−1, 2). The automaton has 1,110 reachable states. The 280
+the carry as an integer triple; carries lie in (−1, 2). The capped counter admits slightly more digit
+sequences than Parry's condition does (namely those ending in 10000 repeated forever), which can only
+enlarge the upper bound; the witnesses close the gap. The automaton has 1,110 reachable states. The 280
 with no infinite continuation are shown to die within six steps, so a real trajectory never meets them;
 the 830 others carry 43 values. That is the upper bound. The lower bound is 43 explicit witnesses
 (K ≤ 19). Both are certificates checked by `decide +kernel` (no `native_decide`), with integer bounds on
@@ -54,8 +60,9 @@ the 830 others carry 43 values. That is the upper bound. The lower bound is 43 e
 **Statement 1 (the converse).** If the carry set were finite, the values of the carry polynomials at σ
 would be bounded (equal carries have equal images at σ, since the minimal polynomial divides their
 difference). On the pairs (fract(k/β), 1/β), k < n, the images at σ telescope, and with |σ| > 1 and
-digits between 0 and ⌊β⌋ the bound forces 1/σ = 1/β, which contradicts σ ≠ β. The argument is a finite
-estimate; it needs no infinite series.
+digits between 0 and ⌊β⌋ the bound forces σ = β, a contradiction. The argument is a finite estimate;
+it needs no infinite series. It gives more than the statement (not stated in Lean): the pairs
+(fract(k/β), 1/β) alone already produce infinitely many carries.
 
 **Statement 3 (Q).** For x = y = 1/2, x ⊕ y = 0 is fixed by the tick, so D_K = 2 T^K(1/2). The orbit of
 1/2 under the quartic tick is not eventually periodic (the author's entry on the quartic tick, whose
@@ -67,24 +74,37 @@ proof is carried here), so its values never repeat. Statement 3 is also the inst
 * **Finiteness for Pisot bases (not compared).** Each carry is, up to sign, a state of Frougny's zero
   automaton, which is finite in a Pisot base (Frougny 1992; stated explicitly as Lemma 3.6 of Frougny and
   Steiner 2008). That finiteness is the theorem statement 1 is a converse of. It is neither compared nor
-  proved here.
+  formalized here. It has a short direct proof: every carry lies in ℤ[β] and in (−1, 2), and at each
+  other conjugate σ of a Pisot β the recursion D_{K+1} = βD_K − e_K gives
+  |D_K(σ)| ≤ 1 + 2⌊β⌋/(1 − |σ|); the elements of ℤ[β] bounded by one constant at every embedding form a
+  finite set.
 * **The known converses.** Berend and Frougny (1994) show that normalization is not finite-state for a
   non-Pisot base on alphabets containing {0, …, ⌊β⌋ + 1}; the zero-automaton theorems of Akiyama and
   Komornik (2013), Feng (2016) and Frougny and Pelantová (2018) concern all representations of zero.
-  Statement 1 concerns only the carries of greedy pairs, a thin subset, and follows from none of them.
+  Statement 1 concerns only the carries of greedy pairs, a thin subset, and is not a consequence of their
+  statements as quoted.
 * **The last step of statement 1** (evaluating the conjugate identity next to 1/β) is the method of the
   new proof of Schmidt's theorems by Charlier, Cisternino and Kreczman (2024, §5). They derive their
   identity from rationality and periodicity; here it comes from bounded carries.
 * **The escape argument** behind statement 3 is Akiyama's (2016, Lemma 2.1).
-* **Not found.** The count 43, any carry set or addition automaton for ρ, and statements 1 and 3 as
-  stated were searched for in papers, theses, OEIS, the Palomar registry and code repositories, and not
-  found. Frougny 1992 and Berend–Frougny 1994 were known through quotations only.
+* **The fractional-length constant L⊕ is a different object.** For β-integers x, y whose sum has a
+  finite expansion, L⊕ is the largest number of fractional digits of x + y. Frougny and Solomyak (1992)
+  showed L⊕ finite for Pisot β; Guimond, Masáková and Pelantová (2004) study it, show it finite for
+  every algebraic integer β > 1 with a conjugate in (0, 1), Pisot or not (§3, Corollary 3.5), and note
+  that no β with L⊕ infinite was known in 2004 (introduction). So Pisot is not the dividing line for
+  L⊕, while it is for the greedy carry set of statement 1. L⊕(ρ) was not found in the literature.
+* **Not found.** The count 43, an explicit listing of the carry set or of an addition automaton for ρ,
+  and statements 1 and 3 as stated were searched for in papers, theses, OEIS, the Palomar registry and
+  code repositories, and not found. Frougny 1992, Frougny–Solomyak 1992 and Berend–Frougny 1994 were
+  known through quotations only.
 * **The author's entries.** The β-transformation of ρ is that of the registered entry
   PALOMAR-2026-12-20-000061 (return times of 1/m), whose `PlasticClock/Basic.lean` is reused in
   `PlasticCarry/Tick.lean`.
-* **Context.** In OpenAI's unrefereed preprint proving the extended Riemann hypothesis (2026, §14,
-  (14.5) and (14.7)), a lift carry is copied once and charged log |𝒞| for the alphabet 𝒞 of its values:
-  the size of a carry's value set is a quantity such an argument pays for.
+
+Context, not prior work (nothing in this entry uses it): OpenAI's unrefereed preprint that claims a
+proof of the extended Riemann hypothesis (2026, §14, (14.5) and (14.7)) copies a lift carry once and
+charges log |𝒞| for the alphabet 𝒞 of its values, so the size of a carry's value set is a quantity such an
+argument pays for.
 
 ## 4. Layout
 
@@ -132,7 +152,7 @@ cubic tick of time, T is that tick read on [0, 1) (companion repository
 and the sign of log |σ| at the complex place, contraction or expansion, marks the boundary between the
 classical and the quantum. On that reading the carry is the part of the clock that is not additive:
 statement 2 says the plastic tick, on the classical side, carries exactly 43 values, and statements 1
-and 3 say that a tick with a conjugate on the quantum side, Q among them, carries unboundedly many.
+and 3 say that a tick with a conjugate on the quantum side, Q among them, carries infinitely many.
 These are identifications of the framework, the same kind of statement as "the metric tensor is
 spacetime geometry"; no theorem settles them, and no compared statement is a physical claim. The
 mathematics stands regardless.
@@ -164,8 +184,12 @@ Licence: MIT (`LICENSE`).
   391–407, doi:10.1007/s10474-018-0856-1.
 * C. Frougny, E. Pelantová, M. Svobodová, Parallel addition in non-standard numeration systems, Theoret.
   Comput. Sci. 412 (2011) 5714–5727, doi:10.1016/j.tcs.2011.06.028.
+* C. Frougny, B. Solomyak, Finite beta-expansions, Ergodic Theory Dynam. Systems 12 (1992) 713–723,
+  doi:10.1017/S0143385700007057.
 * C. Frougny, W. Steiner, Minimal weight expansions in Pisot bases, J. Math. Cryptol. 2 (2008) 365–392,
   doi:10.1515/JMC.2008.017.
+* L.-S. Guimond, Z. Masáková, E. Pelantová, Arithmetics of beta-expansions, Acta Arith. 112 (2004)
+  23–40, doi:10.4064/aa112-1-2.
 * W. Parry, On the β-expansions of real numbers, Acta Math. Acad. Sci. Hungar. 11 (1960) 401–416,
   doi:10.1007/BF02020954.
 * A. Rényi, Representations for real numbers and their ergodic properties, Acta Math. Acad. Sci. Hungar.

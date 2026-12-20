@@ -137,7 +137,7 @@ sources:
     id: "Journal of Number Theory 254 (2024), 184-198; DOI 10.1016/j.jnt.2023.07.008; arXiv:2206.01810"
     type: "paper"
     location: "Section 5 (new proof of Schmidt's theorems) and Lemma 7"
-    relationship: "background"
+    relationship: "other"
     note: >-
       Method of the last step of the proof of statement 1. Their new proof of
       Schmidt's theorem derives an identity between a rational and a digit
@@ -154,7 +154,7 @@ sources:
     id: "Ergodic Theory and Dynamical Systems 36 (2016), 343-354; DOI 10.1017/etds.2014.60; arXiv:1401.6329"
     type: "paper"
     location: "Lemma 2.1 and Theorem 1.1"
-    relationship: "background"
+    relationship: "other"
     note: >-
       Lemma 2.1 is the escape argument (an orbit whose image at a conjugate
       outside the unit circle exceeds a threshold is not eventually
@@ -171,10 +171,41 @@ sources:
     location: "main theorem"
     relationship: "background"
     note: >-
-      A base admits parallel addition with bounded carry propagation on some
-      alphabet if and only if it has no conjugate of modulus 1; Q qualifies.
+      A base with no conjugate of modulus 1 admits parallel addition with
+      bounded carry propagation on some redundant alphabet; Q qualifies.
       So statements 1 and 3 concern greedy expansions (digits floor(beta T^k
       x)) and say nothing about redundant digit sets. Read (arXiv version).
+  - title: "Finite beta-expansions"
+    authors:
+      - "Christiane Frougny"
+      - "Boris Solomyak"
+    id: "Ergodic Theory and Dynamical Systems 12 (1992), 713-723; DOI 10.1017/S0143385700007057"
+    type: "paper"
+    location: "finiteness of L-plus for Pisot beta (as quoted by Guimond, Masakova and Pelantova 2004, introduction)"
+    relationship: "background"
+    note: >-
+      The fractional-length constant L-plus of beta-addition (the largest
+      number of fractional digits of a sum of two beta-integers with a finite
+      expansion); finite for Pisot bases. A
+      different object from the greedy carry set of the entry, which is taken
+      over all real x, y in [0, 1). Known through Guimond, Masakova and
+      Pelantova 2004.
+  - title: "Arithmetics of beta-expansions"
+    authors:
+      - "Louis-Sebastien Guimond"
+      - "Zuzana Masakova"
+      - "Edita Pelantova"
+    id: "Acta Arithmetica 112 (2004), 23-40; DOI 10.4064/aa112-1-2"
+    type: "paper"
+    location: "introduction; Section 3 (Theorem 3.1, Corollary 3.5)"
+    relationship: "background"
+    note: >-
+      Pisot implies L-plus finite (introduction); L-plus is finite for every
+      algebraic integer beta > 1 with a conjugate in (0, 1), Pisot or not
+      (Corollary 3.5); no beta with L-plus infinite was known in 2004. So
+      Pisot is not the dividing line for L-plus, while it is for the greedy
+      carry set of statement 1. L-plus(rho) was not found. Read (introduction
+      and Section 3, author copy).
   - title: "Representations for real numbers and their ergodic properties"
     authors:
       - "Alfred Renyi"
@@ -201,7 +232,7 @@ sources:
     id: "Palomar registry PALOMAR-2026-12-20-000061 (version 1); https://github.com/stalex444/plastic-beta-expansion-clock-periods/tree/4a73ca511a7b953c93382dee7c9fb7632f254716"
     type: "other"
     location: "PlasticClock/Basic.lean"
-    relationship: "background"
+    relationship: "other"
     note: >-
       The author's registered entry on the same map T for rho. PlasticCarry/
       Tick.lean copies from its PlasticClock/Basic.lean the coordinates in
@@ -213,7 +244,7 @@ sources:
     id: "https://github.com/stalex444/quartic-beta-expansion-never-periodic/tree/50072006ef798cedb21c769e9a3df35af5e3f6cd (Palomar entry pending)"
     type: "other"
     location: "QuarticEscape/Basic.lean, QuarticEscape/Checker.lean and the case m = 2 of QuarticEscape/Main.lean"
-    relationship: "background"
+    relationship: "other"
     note: >-
       The author's entry on the quartic tick, not yet registered. Its case
       m = 2, that the orbit of 1/2 is not eventually periodic, gives
@@ -228,7 +259,8 @@ sources:
     location: "Section 14, (14.5) and (14.7)"
     relationship: "background"
     note: >-
-      Unrefereed preprint (11 December 2026). Context only: in its Section 14
+      Unrefereed preprint (11 December 2026) that claims a proof of the
+      extended Riemann hypothesis. Context only, not prior work: in its Section 14
       a lift carry is copied once and charged n log |C| for the alphabet C of
       its values, so the size of a carry's value set is a quantity such an
       argument pays for. Nothing in the entry's proofs uses the preprint, and
@@ -348,6 +380,22 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "A real Q > 1 with Q^4 = Q + 1 exists."
+
+related_formalizations:
+  - id: "https://github.com/stalex444/plastic-beta-expansion-clock-periods/tree/4a73ca511a7b953c93382dee7c9fb7632f254716"
+    relationship: "builds-on"
+    note: >-
+      The author's registered entry PALOMAR-2026-12-20-000061. PlasticCarry/
+      Tick.lean copies from its PlasticClock/Basic.lean the coordinates in
+      Z[rho], the independence of 1, rho, rho^2, the tick, its digits and the
+      digit rule after_one.
+  - id: "https://github.com/stalex444/quartic-beta-expansion-never-periodic/tree/50072006ef798cedb21c769e9a3df35af5e3f6cd"
+    relationship: "builds-on"
+    note: >-
+      The author's entry on the quartic tick (Palomar entry pending).
+      PlasticCarry/Quartic/ and PlasticCarry/QuarticCarry.lean carry its
+      Basic and Checker modules and its certificate for m = 2, unchanged apart
+      from one import path.
 
 acknowledgements: >-
   Built on Mathlib and the Lean 4 toolchain. The development used Anthropic
