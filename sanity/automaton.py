@@ -5,9 +5,9 @@ e_K = (digit of x) + (digit of y) - (digit of x + y mod 1). A state is (cx, cy, 
 of x, y and x + y mod 1, the ticks since its last digit 1 (capped at 4; a digit 1 needs at least
 four 0s before it, since the expansion of 1 in base rho is 10001), and D as an integer triple
 (a, b, c) for a + b rho + c rho^2. Carries lie in (-1, 2). States with no infinite continuation
-are pruned (greatest fixed point). This is a separate implementation from scripts/gen_data.py
-(which certifies a rank function for the Lean kernel instead of pruning), in 60-digit floating
-point. It also checks the description of the 43 values as 0, +-rho^m or +-(rho^m + rho^n).
+are pruned (greatest fixed point). This is a second implementation, using the floating-point
+filter (60-digit), without the integer bounds or the rank certificate of scripts/gen_data.py.
+It also checks the description of the 43 values as 0, +-rho^m or +-(rho^m + rho^n).
 
 Usage: python3 -I sanity/automaton.py
 """

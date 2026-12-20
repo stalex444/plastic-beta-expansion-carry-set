@@ -11,12 +11,19 @@ public import PlasticCarry.Converse
 
 The statements are those of `Challenge.lean`, word for word; the definitions are those of
 `PlasticCarry/Defs.lean`, which `Challenge.lean` carries byte-identically. The proofs:
-`PlasticCarry.Main` (the 43 carries: kernel-checked automaton and witnesses, `PlasticCarry.Check`)
+`PlasticCarry.Main` (the 43 carries: kernel-checked automaton and witnesses, `PlasticCarry.Check`),
 `PlasticCarry.QuarticCarry` (the quartic case, from the never-returns lemma for `1/2`) and
 `PlasticCarry.Converse` (the converse, by a finite telescoping estimate at the conjugate `σ`).
 -/
 
 namespace PlasticCarry
+
+/-- **The converse.** If `β > 1` has a conjugate `σ ≠ β` over `ℚ` with `|σ| > 1`,
+the set of carries of the greedy β-transformation is infinite. -/
+theorem pisot_converse (β : ℝ) (hβ : 1 < β) (σ : ℂ) (hσ : σ ∈ (minpoly ℚ β).aroots ℂ)
+    (hne : σ ≠ (β : ℂ)) (hσ1 : 1 < ‖σ‖) :
+    {d : ℝ | ∃ (K : ℕ) (x y : ℝ), x ∈ Set.Ico 0 1 ∧ y ∈ Set.Ico 0 1 ∧ d = carry β K x y}.Infinite :=
+  PlasticCarry.Converse.pisot_converse β hβ σ hσ hne hσ1
 
 /-- **The 43 carries of the plastic number.** The set of all carries of the greedy
 β-transformation of `ρ` is the set of the values `a + b ρ + c ρ²` of the triples in
@@ -38,12 +45,5 @@ theorem exists_plastic : ∃ ρ : ℝ, ρ ^ 3 = ρ + 1 ∧ 1 < ρ := PlasticCloc
 
 /-- Non-vacuity: the hypotheses `Q⁴ = Q + 1` and `1 < Q` are met by a real number. -/
 theorem exists_quartic : ∃ Q : ℝ, Q ^ 4 = Q + 1 ∧ 1 < Q := QuarticEscape.exists_Q
-
-/-- **The converse.** If `β > 1` has a conjugate `σ ≠ β` over `ℚ` with `|σ| > 1`,
-the set of carries of the greedy β-transformation is infinite. -/
-theorem pisot_converse (β : ℝ) (hβ : 1 < β) (σ : ℂ) (hσ : σ ∈ (minpoly ℚ β).aroots ℂ)
-    (hne : σ ≠ (β : ℂ)) (hσ1 : 1 < ‖σ‖) :
-    {d : ℝ | ∃ (K : ℕ) (x y : ℝ), x ∈ Set.Ico 0 1 ∧ y ∈ Set.Ico 0 1 ∧ d = carry β K x y}.Infinite :=
-  PlasticCarry.Converse.pisot_converse β hβ σ hσ hne hσ1
 
 end PlasticCarry

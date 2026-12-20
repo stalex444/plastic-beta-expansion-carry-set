@@ -12,14 +12,14 @@ Let `β > 1` be a real number and `σ ≠ β` a complex root of the minimal poly
 with `‖σ‖ > 1`. Then the set of carries of the greedy β-transformation is infinite.
 
 Proof (a finite telescoping estimate; README section 2):
-1. With the greedy digits `d_i(t) = ⌊β T^i t⌋` and `D_K(t) = Σ_{i<K} d_i(t) X^{K-1-i}`,
-   `T^K t = β^K t - D_K(t)(β)`; hence `carry β K x y = P(β)` with
-   `P = ⌊x + y⌋ X^K - D_K(x) - D_K(y) + D_K(x ⊕ y) ∈ ℚ[X]`.
+1. With the greedy digits `d_i(t) = ⌊β T^i t⌋` and `W_K(t) = Σ_{i<K} d_i(t) X^{K-1-i}`,
+   `T^K t = β^K t - W_K(t)(β)`; hence `carry β K x y = P(β)` with
+   `P = ⌊x + y⌋ X^K - W_K(x) - W_K(y) + W_K(x ⊕ y) ∈ ℚ[X]`.
 2. If `P(β) = P'(β)` then `P(σ) = P'(σ)` (`minpoly.dvd`); so a finite carry set gives a uniform
    bound `M` on the `σ`-images `P(σ)`.
 3. On the pairs `(fract (k/β), 1/β)`, `k < n`, the `σ`-images telescope to
-   `⌊n/β⌋ σ^K + D_K(fract (n/β))(σ) - n σ^(K-1)`; the digit bound `0 ≤ d_i ≤ ⌊β⌋` and
-   `‖σ‖ > 1` then give `n ‖σ/β - 1‖ ≤ const + n M (‖σ‖ - 1) / ‖σ‖^(K-1)`-type estimates which fail
+   `⌊n/β⌋ σ^K + W_K(fract (n/β))(σ) - n σ^(K-1)`; the digit bound `0 ≤ d_i ≤ ⌊β⌋` and
+   `‖σ‖ > 1` then give `n ‖σ/β - 1‖ ≤ const + n M / ‖σ‖^(K-1)`-type estimates which fail
    for `n` and then `K` large, since `σ ≠ β`.
 -/
 
@@ -38,12 +38,12 @@ theorem carry_eq_betaTick (β : ℝ) (K : ℕ) (x y : ℝ) :
 /-- The `i`-th greedy digit (from `0`) of `t`: `⌊β T^i t⌋`. -/
 noncomputable def digit (β t : ℝ) (i : ℕ) : ℤ := ⌊β * (betaTick β)^[i] t⌋
 
-/-- The digit polynomial `D_K(t) = Σ_{i<K} d_i(t) X^{K-1-i}`, by its recursion. -/
+/-- The digit polynomial `W_K(t) = Σ_{i<K} d_i(t) X^{K-1-i}`, by its recursion. -/
 noncomputable def digitPoly (β t : ℝ) : ℕ → ℚ[X]
   | 0 => 0
   | K + 1 => X * digitPoly β t K + ((digit β t K : ℤ) : ℚ[X])
 
-/-- The carry polynomial: `⌊x + y⌋ X^K - D_K(x) - D_K(y) + D_K(x ⊕ y)`. -/
+/-- The carry polynomial: `⌊x + y⌋ X^K - W_K(x) - W_K(y) + W_K(x ⊕ y)`. -/
 noncomputable def carryPoly (β x y : ℝ) (K : ℕ) : ℚ[X] :=
   ((⌊x + y⌋ : ℤ) : ℚ[X]) * X ^ K - digitPoly β x K - digitPoly β y K +
     digitPoly β (Int.fract (x + y)) K
@@ -59,7 +59,7 @@ theorem aeval_digitPoly_zero {A : Type*} [CommRing A] [Algebra ℚ A] (β t : �
     aeval a (digitPoly β t 0) = 0 := by
   simp [digitPoly]
 
-/-- Step 1: `T^K t = β^K t - D_K(t)(β)`. -/
+/-- Step 1: `T^K t = β^K t - W_K(t)(β)`. -/
 theorem iterate_eq (β t : ℝ) (K : ℕ) :
     (betaTick β)^[K] t = β ^ K * t - aeval β (digitPoly β t K) := by
   induction K with
@@ -121,7 +121,7 @@ theorem digit_le {β t : ℝ} (hβ : 1 < β) (ht0 : 0 ≤ t) (ht1 : t < 1) (i : 
     digit β t i ≤ ⌊β⌋ :=
   Int.floor_mono (mul_le_of_le_one_right (by linarith) (iterate_mem ht0 ht1 i).2.le)
 
-/-- The digit bound: `‖D_K(t)(σ)‖ (‖σ‖ - 1) ≤ ⌊β⌋ (‖σ‖^K - 1)`. -/
+/-- The digit bound: `‖W_K(t)(σ)‖ (‖σ‖ - 1) ≤ ⌊β⌋ (‖σ‖^K - 1)`. -/
 theorem norm_aeval_digitPoly_le {β t : ℝ} (hβ : 1 < β) (ht0 : 0 ≤ t) (ht1 : t < 1) (σ : ℂ)
     (hσ1 : 1 < ‖σ‖) (K : ℕ) :
     ‖aeval σ (digitPoly β t K)‖ * (‖σ‖ - 1) ≤ (⌊β⌋ : ℝ) * (‖σ‖ ^ K - 1) := by
@@ -159,7 +159,7 @@ theorem digitPoly_zero_point (β : ℝ) (K : ℕ) : digitPoly β 0 K = 0 := by
       unfold digit; rw [Function.iterate_fixed (betaTick_zero β)]; simp
     simp [digitPoly, ih, hd]
 
-/-- The digits of `1/β` are `1, 0, 0, …`: `D_{K+1}(1/β)(σ) = σ^K`. -/
+/-- The digits of `1/β` are `1, 0, 0, …`: `W_{K+1}(1/β)(σ) = σ^K`. -/
 theorem aeval_digitPoly_inv {β : ℝ} (hβ : 1 < β) (σ : ℂ) (K : ℕ) :
     aeval σ (digitPoly β β⁻¹ (K + 1)) = σ ^ K := by
   have hβ0 : β ≠ 0 := by positivity

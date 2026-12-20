@@ -27,15 +27,15 @@ This file compares exactly these five statements.
 4. `exists_plastic`: non-vacuity, a real `ρ > 1` with `ρ³ = ρ + 1` exists.
 5. `exists_quartic`: non-vacuity, a real `Q > 1` with `Q⁴ = Q + 1` exists.
 
-All five concern the greedy expansion. The word greedy matters: over a redundant digit set,
+Statements 1–3 concern the greedy expansion. The word greedy matters: over a redundant digit set,
 parallel addition with bounded carry propagation exists for every base with no conjugate on the
 unit circle, `Q` included (Frougny, Pelantová and Svobodová 2011).
 
 Not compared and not proved here: the finiteness of the carry set for a Pisot base. Each carry is,
 up to sign, a state of Frougny's zero automaton, which is finite when `β` is a Pisot number
-(Frougny 1992; Frougny and Steiner 2008, Lemma 3.6). Statement 1 is its converse for conjugates off
-the unit circle, so for an algebraic integer `β > 1` with no conjugate on the unit circle the greedy
-carry set is finite exactly when `β` is a Pisot number. The README credits it.
+(Frougny 1992; Frougny and Steiner 2008, Lemma 3.6). Statement 1 is its converse for conjugates
+outside the unit circle, so for an algebraic integer `β > 1` with no conjugate on the unit circle
+the greedy carry set is finite exactly when `β` is a Pisot number. The README credits it.
 -/
 
 -- BEGIN DEFINITIONS (byte-identical in Challenge.lean and PlasticCarry/Defs.lean)
@@ -69,6 +69,13 @@ end PlasticCarry
 
 namespace PlasticCarry
 
+/-- **The converse.** If `β > 1` has a conjugate `σ ≠ β` over `ℚ` with `|σ| > 1`,
+the set of carries of the greedy β-transformation is infinite. -/
+theorem pisot_converse (β : ℝ) (hβ : 1 < β) (σ : ℂ) (hσ : σ ∈ (minpoly ℚ β).aroots ℂ)
+    (hne : σ ≠ (β : ℂ)) (hσ1 : 1 < ‖σ‖) :
+    {d : ℝ | ∃ (K : ℕ) (x y : ℝ), x ∈ Set.Ico 0 1 ∧ y ∈ Set.Ico 0 1 ∧ d = carry β K x y}.Infinite := by
+  sorry
+
 /-- **The 43 carries of the plastic number.** The set of all carries of the greedy
 β-transformation of `ρ` is the set of the values `a + b ρ + c ρ²` of the triples in
 `plasticCarryTriples`, and it has exactly 43 elements. -/
@@ -90,13 +97,6 @@ theorem exists_plastic : ∃ ρ : ℝ, ρ ^ 3 = ρ + 1 ∧ 1 < ρ := by
 
 /-- Non-vacuity: the hypotheses `Q⁴ = Q + 1` and `1 < Q` are met by a real number. -/
 theorem exists_quartic : ∃ Q : ℝ, Q ^ 4 = Q + 1 ∧ 1 < Q := by
-  sorry
-
-/-- **The converse.** If `β > 1` has a conjugate `σ ≠ β` over `ℚ` with `|σ| > 1`,
-the set of carries of the greedy β-transformation is infinite. -/
-theorem pisot_converse (β : ℝ) (hβ : 1 < β) (σ : ℂ) (hσ : σ ∈ (minpoly ℚ β).aroots ℂ)
-    (hne : σ ≠ (β : ℂ)) (hσ1 : 1 < ‖σ‖) :
-    {d : ℝ | ∃ (K : ℕ) (x y : ℝ), x ∈ Set.Ico 0 1 ∧ y ∈ Set.Ico 0 1 ∧ d = carry β K x y}.Infinite := by
   sorry
 
 end PlasticCarry

@@ -10,10 +10,11 @@ public import PlasticCarry.Defs
 
 The orbit of `1/2` under the quartic tick is not eventually periodic: this is the case `m = 2` of
 `QuarticEscape.unit_fractions_not_eventually_periodic` (the quartic never-returns entry,
-github.com/stalex444/quartic-beta-expansion-never-periodic),
-whose proof is carried here (`PlasticCarry/Quartic/Basic.lean`, `PlasticCarry/Quartic/Checker.lean`,
-copied unchanged apart from one import path, and the certificate for `m = 2` below, copied from its
-`Main.lean`).
+github.com/stalex444/quartic-beta-expansion-never-periodic), whose proof is carried here
+(`PlasticCarry/Quartic/Basic.lean`, `PlasticCarry/Quartic/Checker.lean`, copied unchanged apart
+from one import path, and the certificate for `m = 2` below, copied from its `Main.lean`).
+The labels "Stage A", "Stage B" and "the stated window" in the copied files are the source
+repository's.
 
 For `x = y = 1/2` the sum `x ⊕ y = Int.fract 1 = 0` is a fixed point of the tick, so the carry after
 `K` ticks is `2 T^K(1/2)`. Finitely many carries would make the orbit of `1/2` take finitely many

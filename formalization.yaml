@@ -6,42 +6,41 @@ project:
   name: "The carries of the greedy beta-transformation: exactly 43 for the plastic number, infinitely many when a conjugate lies outside the unit circle"
   description: >-
     Five compared statements. For a real beta > 1 let T x = beta x -
-    floor(beta x) be the greedy beta-transformation on [0, 1) (Renyi 1957,
-    Parry 1960), written in Lean with Int.fract, and write x (+) y for
-    x + y mod 1. The tick is additive up to a carry: the carry after K ticks
-    is T^K x + T^K y - T^K (x (+) y), and the carry set of beta is the set of
-    all carries over every K >= 0 and every pair of real numbers x, y in
-    [0, 1). (1) If beta > 1 is real and some complex root sigma != beta of
-    the minimal polynomial of beta over Q has |sigma| > 1, the carry set of
-    beta is infinite; no integrality, unit or degree hypothesis is made.
-    (2) For the plastic number rho, the real root of x^3 = x + 1 and the
-    smallest Pisot number, the carry set is exactly the set of the values
-    a + b rho + c rho^2 of 43 explicit integer triples, and has exactly 43
-    elements. (3) For Q, the real root > 1 of x^4 = x + 1, whose complex
-    conjugates have modulus about 1.0633 > 1, the carry set is infinite.
-    (4), (5) Non-vacuity: rho and Q exist. Each carry lies in Z[beta]
-    whatever the reals x, y: D_0 = floor(x + y) and D_(K+1) = beta D_K - e_K
-    with e_K an integer combination of the three digits. Statement 2's upper
-    bound is a finite automaton (for each of x, y and x (+) y the ticks since
-    its last digit 1, capped at 4, since in base rho a digit 1 is followed by
-    at least four digits 0; and the carry as an integer triple): 1,110
-    reachable states, of which the 280 with no infinite continuation are
-    shown to die within six steps, and the 830 others carry 43 values; the
-    lower bound is 43 certified witnesses. All certificates are checked by
-    decide +kernel (no native_decide). Statement 1 is proved by a finite
-    telescoping estimate at sigma on the pairs (fract(k/beta), 1/beta);
-    statement 3 is also its instance beta = Q, and its compared proof uses
-    x = y = 1/2, whose orbit under the quartic tick is not eventually
-    periodic. Not compared and not proved here: the finiteness of the carry
-    set for a Pisot base, a consequence of Frougny's zero automaton (Frougny
-    1992; Frougny and Steiner 2008, Lemma 3.6). With it, for an algebraic
-    integer beta > 1 with no conjugate on the unit circle, the greedy carry
-    set is finite exactly when beta is a Pisot number. The word greedy
-    matters: over a redundant digit set, every base with no conjugate on the
-    unit circle, Q included, admits parallel addition with bounded carry
-    propagation (Frougny, Pelantova and Svobodova 2011). The README's Scope
-    section states the author's physical reading of the result, as an
-    identification of the author's framework; no compared statement is a
+    floor(beta x) be the greedy beta-transformation on [0, 1) (Rényi 1957,
+    Parry 1960), written in Lean with Int.fract, and write x (+) y for x + y
+    mod 1. The tick is additive up to a carry: the carry D_K after K ticks is
+    T^K x + T^K y - T^K (x (+) y), and the carry set of beta is the set of all
+    carries over every K >= 0 and every pair of real numbers x, y in [0, 1).
+    (1) If beta > 1 is real and some complex root sigma != beta of the minimal
+    polynomial of beta over the rationals has |sigma| > 1, the carry set of
+    beta is infinite; no integrality, unit or degree hypothesis is made. (2)
+    For the plastic number rho, the real root of x^3 = x + 1 and the smallest
+    Pisot number, the carry set is exactly the set of the values a + b rho + c
+    rho^2 of 43 explicit integer triples, and has exactly 43 elements. (3) For
+    Q, the real root > 1 of x^4 = x + 1, whose complex conjugates have modulus
+    about 1.0633 > 1, the carry set is infinite. (4), (5) Non-vacuity: rho and
+    Q exist. Each carry lies in Z[beta] whatever the reals x, y: D_0 = floor(x
+    + y) and D_(K+1) = beta D_K - e_K with e_K = (digit of x) + (digit of y) -
+    (digit of x (+) y). Statement 2's upper bound is a finite automaton (for
+    each of x, y and x (+) y the ticks since its last digit 1, capped at 4,
+    since in base rho a digit 1 is followed by at least four digits 0; and the
+    carry as an integer triple): 1,110 reachable states, of which the 280 with
+    no infinite continuation are shown to die within six steps, and the 830
+    others carry 43 values; the lower bound is 43 certified witnesses. All
+    certificates are checked by decide +kernel (no native_decide). Statement 1
+    is proved by a finite telescoping estimate at sigma on the pairs
+    (fract(k/beta), 1/beta); statement 3 is also its instance beta = Q, and
+    its compared proof uses x = y = 1/2, whose orbit under the quartic tick is
+    not eventually periodic. Not compared and not proved here: the finiteness
+    of the carry set for a Pisot base, a consequence of Frougny's zero
+    automaton (Frougny 1992; Frougny and Steiner 2008, Lemma 3.6). With it,
+    for an algebraic integer beta > 1 with no conjugate on the unit circle,
+    the greedy carry set is finite exactly when beta is a Pisot number. The
+    word greedy matters: over a redundant digit set, every base with no
+    conjugate on the unit circle, Q included, admits parallel addition with
+    bounded carry propagation (Frougny, Pelantová and Svobodová 2011). The
+    README's Scope section states the author's physical reading of the result,
+    as an identification of the author's framework; no compared statement is a
     physical claim.
   authors:
     - "Stephanie Alexander"
@@ -73,7 +72,7 @@ sources:
       Compared statements 1, 2 and 3 are first presented in this development,
       as far as the author's prior-art check reaches: that a conjugate
       outside the unit circle makes the greedy carry set infinite, with no
-      digit-set, integrality or unit hypothesis (statement 1); that the
+      integrality, unit or degree hypothesis (statement 1); that the
       plastic number has exactly 43 greedy carries, listed (statement 2); and
       that Q has infinitely many (statement 3). Statements 4 and 5 are
       non-vacuity. The finiteness of the carry set for a Pisot base is
@@ -86,7 +85,7 @@ sources:
       - "Christiane Frougny"
     id: "Mathematical Systems Theory 25 (1992), 37-60; DOI 10.1007/BF01368783"
     type: "paper"
-    location: "the theorem that normalization and addition in a Pisot base are computable by a finite automaton (as quoted by Frougny and Steiner 2008, Lemma 3.6)"
+    location: "the theorem that, in a Pisot base, the representations of zero on a bounded alphabet are recognized by a finite automaton (as quoted by Frougny and Steiner 2008, Lemma 3.6); normalization and addition are then finite-state (zbMATH review)"
     relationship: "background"
     note: >-
       In a Pisot base the zero automaton, whose states are the elements of
@@ -106,8 +105,9 @@ sources:
     location: "Lemma 3.6 and the paragraph after it; Section 6"
     relationship: "background"
     note: >-
-      Lemma 3.6, citing Frougny 1992, states that the zero automaton of a
-      Pisot base is finite and describes its states explicitly. Section 6
+      Lemma 3.6, citing Frougny 1992, and the paragraph after it state that
+      the zero automaton of a Pisot base is finite and describe its states
+      explicitly. Section 6
       treats the smallest Pisot number (minimal-weight automata); it gives no
       carry set and no automaton for addition modulo 1. Read (arXiv version).
   - title: "Computability by finite automata and Pisot bases"
@@ -116,7 +116,7 @@ sources:
       - "Christiane Frougny"
     id: "Mathematical Systems Theory 27 (1994), 275-282; DOI 10.1007/BF01578846"
     type: "paper"
-    location: "main theorem (as quoted in the zbMATH review and in Frougny's survey, Theorem 3)"
+    location: "main theorem (as quoted in the zbMATH review)"
     relationship: "background"
     note: >-
       The known converse at the level of normalization: if beta is not a
@@ -124,15 +124,17 @@ sources:
       {0, ..., floor(beta) + 1} is not computable by a finite transducer. It
       carries a digit-set hypothesis and concerns transducers, not the
       carries of greedy pairs; statement 1 does not follow from it. The
-      related zero-automaton theorems (Akiyama and Komornik, J. Number
-      Theory 133 (2013); Feng, J. Eur. Math. Soc. 18 (2016); Frougny and
-      Pelantova, Acta Math. Hungar. 156 (2018)) likewise concern all
-      representations of zero, not the thin set produced by greedy pairs. Not read; known through
-      quotations.
+      spectrum theorems of Akiyama and Komornik (J. Number Theory 133
+      (2013); DOI 10.1016/j.jnt.2012.07.015) and Feng (J. Eur. Math. Soc. 18
+      (2016); DOI 10.4171/JEMS/587), which Frougny and Pelantová (Acta Math.
+      Hungar. 156 (2018); DOI 10.1007/s10474-018-0856-1) turn into a
+      zero-automaton theorem, likewise concern all representations of zero,
+      not the thin set produced by greedy pairs. Berend and Frougny (1994)
+      not read; known through quotations.
   - title: "On periodic alternate base expansions"
     authors:
-      - "Emilie Charlier"
-      - "Celia Cisternino"
+      - "Émilie Charlier"
+      - "Célia Cisternino"
       - "Savinien Kreczman"
     id: "Journal of Number Theory 254 (2024), 184-198; DOI 10.1016/j.jnt.2023.07.008; arXiv:2206.01810"
     type: "paper"
@@ -140,12 +142,12 @@ sources:
     relationship: "other"
     note: >-
       Method of the last step of the proof of statement 1. Their new proof of
-      Schmidt's theorem derives an identity between a rational and a digit
+      Schmidt's theorems derives an identity between a rational and a digit
       series at a conjugate gamma, from rationality and periodicity, and
       evaluates it at rationals just above 1/beta, whose digits are 1, 0, ...,
       0, to force gamma = beta. In the entry the identity comes instead from
-      bounded carries, through f(x) + f(y) - f(x (+) y) = floor(x + y) at the
-      conjugate, and the evaluation is a finite telescoping sum over the pairs
+      bounded carries, through the carry identity at sigma, truncated at K
+      ticks, and the evaluation is a finite telescoping sum over the pairs
       (fract(k/beta), 1/beta). They have no carries. Read in full (author
       copy).
   - title: "A family of non-sofic beta expansions"
@@ -156,19 +158,20 @@ sources:
     location: "Lemma 2.1 and Theorem 1.1"
     relationship: "other"
     note: >-
-      Lemma 2.1 is the escape argument (an orbit whose image at a conjugate
-      outside the unit circle exceeds a threshold is not eventually
-      periodic) behind the fact used for statement 3, that the orbit of 1/2
-      under the quartic tick is not eventually periodic. Theorem 1.1: Q is
-      not a Parry number. Read (arXiv version).
+      Lemma 2.1 (stated for the orbit of 1 - 0; its proof is the escape
+      argument: an orbit whose image at a conjugate outside the unit circle
+      exceeds a threshold is not eventually periodic) is behind the fact used
+      for statement 3, that the orbit of 1/2 under the quartic tick is not
+      eventually periodic. Theorem 1.1: Q is not a Parry number. Read (arXiv
+      version).
   - title: "Parallel addition in non-standard numeration systems"
     authors:
       - "Christiane Frougny"
-      - "Edita Pelantova"
-      - "Milena Svobodova"
+      - "Edita Pelantová"
+      - "Milena Svobodová"
     id: "Theoretical Computer Science 412 (2011), 5714-5727; DOI 10.1016/j.tcs.2011.06.028; arXiv:1102.5683"
     type: "paper"
-    location: "main theorem"
+    location: "Theorems 3.2, 4.3 and 5.7 (Corollary 3.4)"
     relationship: "background"
     note: >-
       A base with no conjugate of modulus 1 admits parallel addition with
@@ -181,20 +184,19 @@ sources:
       - "Boris Solomyak"
     id: "Ergodic Theory and Dynamical Systems 12 (1992), 713-723; DOI 10.1017/S0143385700007057"
     type: "paper"
-    location: "finiteness of L-plus for Pisot beta (as quoted by Guimond, Masakova and Pelantova 2004, introduction)"
+    location: "finiteness of L-plus for Pisot beta (as quoted by Guimond, Masáková and Pelantová 2004, introduction)"
     relationship: "background"
     note: >-
       The fractional-length constant L-plus of beta-addition (the largest
       number of fractional digits of a sum of two beta-integers with a finite
-      expansion); finite for Pisot bases. A
-      different object from the greedy carry set of the entry, which is taken
-      over all real x, y in [0, 1). Known through Guimond, Masakova and
-      Pelantova 2004.
+      expansion); finite for Pisot bases. A different object from the greedy
+      carry set of the entry, which is taken over all real x, y in [0, 1).
+      Known through Guimond, Masáková and Pelantová 2004.
   - title: "Arithmetics of beta-expansions"
     authors:
-      - "Louis-Sebastien Guimond"
-      - "Zuzana Masakova"
-      - "Edita Pelantova"
+      - "Louis-Sébastien Guimond"
+      - "Zuzana Masáková"
+      - "Edita Pelantová"
     id: "Acta Arithmetica 112 (2004), 23-40; DOI 10.4064/aa112-1-2"
     type: "paper"
     location: "introduction; Section 3 (Theorem 3.1, Corollary 3.5)"
@@ -208,7 +210,7 @@ sources:
       and Section 3, author copy).
   - title: "Representations for real numbers and their ergodic properties"
     authors:
-      - "Alfred Renyi"
+      - "Alfréd Rényi"
     id: "Acta Mathematica Academiae Scientiarum Hungaricae 8 (1957), 477-493; DOI 10.1007/BF02020331"
     type: "paper"
     location: "the definition of the beta-expansion"
@@ -262,9 +264,9 @@ sources:
       OpenAI's proof of the extended Riemann hypothesis (manuscript, 11
       December 2026), with its Lean formalization in the same repository
       (lean/OAI/NumberTheory/ExtendedRiemannHypothesis). Context only, not
-      prior work: in its Section 14
-      a lift carry is copied once and charged n log |C| for the alphabet C of
-      its values, so the size of a carry's value set is a quantity such an
+      prior work: in its Section 14 a lift carry is copied once (14.5) and
+      charged n log |C| (14.7), with C the alphabet of a single entry of the
+      carry, so the size of a carry's value set is a quantity such an
       argument pays for. Nothing in the entry's proofs uses it, and
       the proof does not concern beta-expansions.
 
@@ -322,26 +324,26 @@ fidelity:
     [0, 1); no restriction to Z[beta] or to finite expansions. (b) GREEDY.
     The digits are floor(beta T^k x), the greedy ones; no other digit set is
     considered. (c) THE CONJUGATE. In statement 1, sigma is a complex number
-    in (minpoly Q beta).aroots C with sigma != beta as complex numbers and
+    in (minpoly QQ beta).aroots C with sigma != beta as complex numbers and
     norm sigma > 1; beta is not assumed to be an algebraic integer (for a
     transcendental beta the minimal polynomial is 0, which has no roots, so
     the hypothesis cannot hold). The set of statement 1 is written inline
     with Set.Ico and is equal to carrySet beta. (d) THE 43. The carries of rho
     are given as the image of the list plasticCarryTriples under
     (a, b, c) -> a + b rho + c rho^2; the count 43 is Set.ncard, and the map
-    is injective because 1, rho, rho^2 are linearly independent over Q. The
-    hypothesis 1 < rho is implied by rho^3 = rho + 1 for a real rho and is
-    kept to name the root.
+    is injective because 1, rho, rho^2 are linearly independent over the
+    rationals. The hypothesis 1 < rho is implied by rho^3 = rho + 1 for a
+    real rho and is kept to name the root.
   notes: >-
-    The automaton (1,110 states) and the 43 witnesses (K <= 19) are checked
-    by decide +kernel, with integer bounds on rho at scale 10^30.
-    Independent checks outside Lean: sanity/automaton.py enumerates the
-    automaton by a separate method (pruning states with no infinite
-    continuation) and finds the same 43 values, each of the form 0,
-    +-rho^m or +-(rho^m + rho^n) with -13 <= m, n <= 2
-    (sanity/automaton_output.txt); sanity/quartic_half.py follows the orbit
-    of 1/2 under the quartic tick in exact rational coordinates and finds
-    401 distinct carries for K <= 400 (sanity/quartic_half_output.txt).
+    The automaton (1,110 states) and the 43 witnesses (K <= 19) are checked by
+    decide +kernel, with integer bounds on rho at scale 10^30. Independent
+    checks outside Lean: sanity/automaton.py, a second implementation using
+    the floating-point filter, without the integer bounds or the rank
+    certificate, enumerates the automaton and finds the same 43 values, each
+    of the form 0, +-rho^m or +-(rho^m + rho^n) with -13 <= m, n <= 2
+    (sanity/automaton_output.txt); sanity/quartic_half.py follows the orbit of
+    1/2 under the quartic tick in exact rational coordinates and finds 401
+    distinct carries for K <= 400 (sanity/quartic_half_output.txt).
 
 review:
   status: "self-assessed"
@@ -361,7 +363,7 @@ alignment:
       lean: "PlasticCarry.pisot_converse"
       module: "Solution"
       status: "proved"
-      note: "For every real beta > 1 and complex root sigma != beta of its minimal polynomial over Q with |sigma| > 1."
+      note: "For every real beta > 1 and complex root sigma != beta of its minimal polynomial over the rationals with |sigma| > 1."
     - source: "this work: the plastic number has exactly 43 greedy carries"
       lean: "PlasticCarry.plastic_carry_set"
       module: "Solution"

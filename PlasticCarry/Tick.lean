@@ -16,20 +16,13 @@ this package uses are kept; their text is unchanged.
 
 namespace PlasticClock
 
-open Polynomial ComplexConjugate
+open Polynomial
 
 /-! ### Triples, values in any commutative ring -/
 
 abbrev Tri := ℤ × ℤ × ℤ
 
 def mulρ (t : Tri) : Tri := (t.2.2, t.1 + t.2.2, t.2.1)
-
-/-- Division by `ρ` on triples (`ρ⁻¹ = ρ² - 1`). -/
-def invρ (t : Tri) : Tri := (t.2.1 - t.1, t.2.2, t.1)
-
-def pw : ℕ → Tri
-  | 0 => (1, 0, 0)
-  | k + 1 => mulρ (pw k)
 
 /-- The value `u + v θ + w θ²`. -/
 def evK {K : Type*} [CommRing K] (θ : K) (t : Tri) : K := t.1 + t.2.1 * θ + t.2.2 * θ ^ 2
@@ -42,11 +35,6 @@ lemma evK_mulρ (h : θ ^ 3 = θ + 1) (t : Tri) : evK θ (mulρ t) = θ * evK θ
   simp only [evK, mulρ]; push_cast
   linear_combination (-(w : K)) * h
 
-lemma evK_invρ (h : θ ^ 3 = θ + 1) (t : Tri) : θ * evK θ (invρ t) = evK θ t := by
-  obtain ⟨u, v, w⟩ := t
-  simp only [evK, invρ]; push_cast
-  linear_combination (u : K) * h
-
 lemma evK_add (s t : Tri) : evK θ (s + t) = evK θ s + evK θ t := by
   obtain ⟨a, b, c⟩ := s; obtain ⟨u, v, w⟩ := t
   simp only [evK, Prod.mk_add_mk]; push_cast; ring
@@ -57,20 +45,7 @@ lemma evK_sub (s t : Tri) : evK θ (s - t) = evK θ s - evK θ t := by
 
 lemma evK_digit (d : ℤ) : evK θ (d, 0, 0) = d := by simp [evK]
 
-lemma evK_one : evK θ (1, 0, 0) = 1 := by simp [evK]
-
-lemma pow_eq_evK (h : θ ^ 3 = θ + 1) (k : ℕ) : θ ^ k = evK θ (pw k) := by
-  induction k with
-  | zero => simp [pw, evK]
-  | succ k ih => rw [pw, evK_mulρ h, ← ih, pow_succ, mul_comm]
-
 end ring
-
-/-- `ρ^k ≡ 1 (mod m ℤ[ρ])`. -/
-def Cong1 (m : ℤ) (k : ℕ) : Prop :=
-  m ∣ (pw k).1 - 1 ∧ m ∣ (pw k).2.1 ∧ m ∣ (pw k).2.2
-
-instance (m : ℤ) (k : ℕ) : Decidable (Cong1 m k) := by unfold Cong1; infer_instance
 
 /-! ### Independence of `1, θ, θ²` in any characteristic-zero field -/
 

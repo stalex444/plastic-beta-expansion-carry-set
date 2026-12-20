@@ -13,8 +13,8 @@ pair of real numbers x, y ∈ [0, 1),
   Pisot number.
 
 For a Pisot base the carry set is finite (Frougny 1992, credited below, not compared). So, for an
-algebraic integer β > 1 with no conjugate on the unit circle, greedy carries are finite exactly when β is
-a Pisot number, and for the smallest Pisot number the finite set is listed.
+algebraic integer β > 1 with no conjugate on the unit circle, the greedy carry set is finite exactly when
+β is a Pisot number, and for the smallest Pisot number the finite set is listed.
 
 ## 1. The compared statements (namespace `PlasticCarry`)
 
@@ -31,13 +31,13 @@ of all carries. `Challenge.lean` carries these definitions and imports Mathlib o
 2. `plastic_carry_set`: for ρ³ = ρ + 1, the carry set is the set of the values a + bρ + cρ² of the 43
    integer triples listed in `plasticCarryTriples`, and it has exactly 43 elements.
 3. `quartic_carry_set_infinite`: for Q, the real root > 1 of x⁴ = x + 1 (its complex conjugates have
-   modulus about 1.0633), the carry set is infinite. It is also the instance β = Q of statement 1 (proved, not compared).
+   modulus about 1.0633), the carry set is infinite.
 4. `exists_plastic`, 5. `exists_quartic`: non-vacuity, ρ and Q exist.
 
 The 43 carries lie between −0.8946 and 1.8946. Each is 0, ±ρ^m or ±(ρ^m + ρ^n) with −13 ≤ m, n ≤ 2
 (computed outside Lean, `sanity/automaton_output.txt`).
 
-All five statements are about the **greedy** expansion, with digits ⌊β T^k x⌋. Over a redundant digit
+Statements 1–3 are about the **greedy** expansion, with digits ⌊β T^k x⌋. Over a redundant digit
 set, every base with no conjugate on the unit circle, Q included, admits parallel addition with bounded
 carry propagation (Frougny, Pelantová and Svobodová 2011), so statements 1 and 3 say nothing about
 addition in such representations.
@@ -72,15 +72,16 @@ proof is carried here), so its values never repeat. Statement 3 is also the inst
 ## 3. Prior work and credits
 
 * **Finiteness for Pisot bases (not compared).** Each carry is, up to sign, a state of Frougny's zero
-  automaton, which is finite in a Pisot base (Frougny 1992; stated explicitly as Lemma 3.6 of Frougny and
-  Steiner 2008). That finiteness is the theorem statement 1 is a converse of. It is neither compared nor
-  formalized here. It has a short direct proof: every carry lies in ℤ[β] and in (−1, 2), and at each
-  other conjugate σ of a Pisot β the recursion D_{K+1} = βD_K − e_K gives
-  |D_K(σ)| ≤ 1 + 2⌊β⌋/(1 − |σ|); the elements of ℤ[β] bounded by one constant at every embedding form a
-  finite set.
+  automaton, which is finite in a Pisot base (Frougny 1992; stated explicitly in Lemma 3.6 of Frougny and
+  Steiner 2008 and the paragraph after it). That finiteness is the theorem statement 1 is a converse
+  of. It is neither compared nor formalized here. It has a short direct proof: every carry lies in
+  ℤ[β] and in (−1, 2), and at each other conjugate σ of a Pisot β the recursion D_{K+1} = βD_K − e_K
+  gives |D_K(σ)| ≤ 1 + 2⌊β⌋/(1 − |σ|); the elements of ℤ[β] bounded by one constant at every
+  embedding form a finite set.
 * **The known converses.** Berend and Frougny (1994) show that normalization is not finite-state for a
-  non-Pisot base on alphabets containing {0, …, ⌊β⌋ + 1}; the zero-automaton theorems of Akiyama and
-  Komornik (2013), Feng (2016) and Frougny and Pelantová (2018) concern all representations of zero.
+  non-Pisot base on alphabets containing {0, …, ⌊β⌋ + 1}; the spectrum theorems of Akiyama and
+  Komornik (2013) and Feng (2016), which Frougny and Pelantová (2018) turn into a zero-automaton
+  theorem, concern all representations of zero.
   Statement 1 concerns only the carries of greedy pairs, a thin subset, and is not a consequence of their
   statements as quoted.
 * **The last step of statement 1** (evaluating the conjugate identity next to 1/β) is the method of the
@@ -102,9 +103,9 @@ proof is carried here), so its values never repeat. Statement 3 is also the inst
   `PlasticCarry/Tick.lean`.
 
 Context, not prior work (nothing in this entry uses it): OpenAI's proof of the extended Riemann
-hypothesis, with its Lean formalization (2026; manuscript §14, (14.5) and (14.7)), copies a lift carry once
-and charges log |𝒞| for the alphabet 𝒞 of its values, so the size of a carry's value set is a quantity such an
-argument pays for.
+hypothesis (2026; Lean formalization in the same repository) copies a lift carry once (manuscript §14,
+(14.5)) and charges n log |𝒞| for it ((14.7)), with 𝒞 the alphabet of a single entry of the carry, so
+the size of a carry's value set is a quantity such an argument pays for.
 
 ## 4. Layout
 
@@ -121,9 +122,10 @@ argument pays for.
   the carry set is {0, 1}; statement 1 is false without σ ≠ β; its hypotheses are satisfiable;
   1 < ρ follows from ρ³ = ρ + 1; x⁴ = x + 1 has a negative root, so 1 < Q selects Q.
 * `Axioms.lean`: the axiom audit (`lake env lean Axioms.lean`).
-* `scripts/gen_data.py`: generates `PlasticCarry/Data.lean`'s data from the automaton and
-  `scripts/witnesses43.txt`, re-running every kernel check in exact integer arithmetic (outputs in
-  `scripts/out/`).
+* `scripts/gen_data.py`: generates `PlasticCarry/Data.lean`'s data and the list `plasticCarryTriples`
+  from the automaton and `scripts/witnesses43.txt`, re-running every kernel check in exact integer
+  arithmetic (outputs in `scripts/out/`). `scripts/out/defs_block.lean.txt` is not one of them: it is
+  the Challenge definitions block, whose sha256 (1e7f6810…) `scripts/check_defs.sh` prints.
 * `sanity/automaton.py`, `sanity/quartic_half.py` with their outputs: independent checks outside Lean.
 * `comparator.json`, `formalization.yaml`, `BUILD.txt`: the registry configuration, the metadata, and
   the build record with file hashes.
@@ -194,6 +196,9 @@ Licence: MIT (`LICENSE`).
   doi:10.1007/BF02020954.
 * A. Rényi, Representations for real numbers and their ergodic properties, Acta Math. Acad. Sci. Hungar.
   8 (1957) 477–493, doi:10.1007/BF02020331.
+
+### Other sources
+
 * S. Alexander, The return time of 1/m under the beta-transformation of the plastic number is the order
   of the plastic number modulo m, for every m ≥ 2, Palomar registry PALOMAR-2026-12-20-000061.
 * S. Alexander, The greedy expansion of 1/m in base Q, the real root of x⁴ = x + 1, is never eventually
